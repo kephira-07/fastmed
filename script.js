@@ -1,5 +1,5 @@
 // Configuration Gemini - REMPLACE PAR TA CLÉ API
-const GEMINI_API_KEY = "AIzaSyAALh9xZhze7UahHEwy2FLJdkG_W49qlYY";
+const GEMINI_API_KEY = "";
 const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro-vision:generateContent?key=${GEMINI_API_KEY}`;
 
 // Données des médicaments
