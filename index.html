@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastMed - Trouvez vos médicaments rapidement</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <div class="pulse-icon">💊</div>
+                <h2>FastMed</h2>
+            </div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <div class="logo">
+                    <span class="logo-icon">💊</span>
+                    <span class="logo-text">FastMed</span>
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#accueil" class="nav-link">Accueil</a></li>
+                <li><a href="#medicaments" class="nav-link">Médicaments</a></li>
+                <li><a href="#pharmacies" class="nav-link">Pharmacies de garde</a></li>
+             
+                
+            </ul>
+            
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Rechercher un médicament...">
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <button class="cart-btn" id="cartButton">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <div class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="hero-background">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        Trouvez vos <span class="text-gold">médicaments</span> 
+                        en un clin d'œil à <span class="text-green">Lomé</span>
+                    </h1>
+                    <p class="hero-description">
+                        Recherche intelligente par texte ou photo. Découvrez les pharmacies proches de vous 
+                        ayant vos médicaments en stock. Service rapide et fiable.
+                    </p>
+                    
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" onclick="openSearchModal()">
+                            <i class="fas fa-search"></i>
+                            Recherche Texte
+                        </button>
+                        <button class="btn btn-secondary" onclick="openCameraModal()">
+                            <i class="fas fa-camera"></i>
+                            Recherche Photo
+                        </button>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Médicaments</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Pharmacies</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div class="app-interface">
+                                <div class="app-header">
+                                    <span>FastMed</span>
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <div class="app-content">
+                                    <div class="med-result">
+                                        <div class="med-icon">💊</div>
+                                        <div class="med-info">
+                                            <div class="med-name">DOLIPRANE 1000mg</div>
+                                            <div class="med-availability">Disponible dans 12 pharmacies</div>
+                                        </div>
+                                    </div>
+                                    <div class="pharmacy-list">
+                                        <div class="pharmacy-item">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                            <span>Pharmacie Centrale - 0.8km</span>
+                                        </div>
+                                        <div class="pharmacy-item">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                            <span>Pharmacie du Marché - 1.2km</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Slider -->
+    <section class="features-slider">
+        <div class="container">
+            <div class="slider-container">
+                <div class="slider-track">
+                    <div class="slide">
+                        <div class="slide-content">
+                            <i class="fas fa-capsules slide-icon"></i>
+                            <h3>Recherche Rapide</h3>
+                            <p>Trouvez vos médicaments en quelques secondes</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-content">
+                            <i class="fas fa-map-marker-alt slide-icon"></i>
+                            <h3>Géolocalisation</h3>
+                            <p>Pharmacies proches de vous à Lomé</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-content">
+                            <i class="fas fa-camera slide-icon"></i>
+                            <h3>Recherche Photo</h3>
+                            <p>Scannez l'emballage de votre médicament</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-content">
+                            <i class="fas fa-clock slide-icon"></i>
+                            <h3>Disponibilité Temps Réel</h3>
+                            <p>Stocks mis à jour régulièrement</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-content">
+                            <i class="fas fa-mobile-alt slide-icon"></i>
+                            <h3>Interface Mobile</h3>
+                            <p>Optimisé pour smartphone</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Médicaments Populaires -->
+    <section id="medicaments" class="medicaments-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Médicaments Populaires</h2>
+                <p class="section-subtitle">Les médicaments les plus recherchés à Lomé</p>
+            </div>
+            
+            <div class="medicaments-grid" id="medicamentsGrid">
+                <!-- Les médicaments seront générés par JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Pharmacies Section -->
+    <section id="pharmacies" class="pharmacies-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Pharmacies Partenaires</h2>
+                <p class="section-subtitle">Retrouvez nos pharmacies partenaires à Lomé</p>
+            </div>
+            
+            <div class="pharmacies-grid">
+                <div class="pharmacy-card">
+                    <div class="pharmacy-image">
+                        <i class="fas fa-clinic-medical"></i>
+                    </div>
+                    <div class="pharmacy-info">
+                        <h3>Pharmacie Centrale</h3>
+                        <p class="pharmacy-address">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Rue du Commerce, Lomé
+                        </p>
+                        <p class="pharmacy-phone">
+                            <i class="fas fa-phone"></i>
+                            +228 22 21 20 19
+                        </p>
+                        <div class="pharmacy-hours">
+                            <i class="fas fa-clock"></i>
+                            7h30 - 20h00
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pharmacy-card">
+                    <div class="pharmacy-image">
+                        <i class="fas fa-clinic-medical"></i>
+                    </div>
+                    <div class="pharmacy-info">
+                        <h3>Pharmacie du Marché</h3>
+                        <p class="pharmacy-address">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Grand Marché, Lomé
+                        </p>
+                        <p class="pharmacy-phone">
+                            <i class="fas fa-phone"></i>
+                            +228 22 21 20 18
+                        </p>
+                        <div class="pharmacy-hours">
+                            <i class="fas fa-clock"></i>
+                            7h00 - 21h00
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pharmacy-card">
+                    <div class="pharmacy-image">
+                        <i class="fas fa-clinic-medical"></i>
+                    </div>
+                    <div class="pharmacy-info">
+                        <h3>Pharmacie Moderne</h3>
+                        <p class="pharmacy-address">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Avenue de la Paix, Lomé
+                        </p>
+                        <p class="pharmacy-phone">
+                            <i class="fas fa-phone"></i>
+                            +228 22 21 20 17
+                        </p>
+                        <div class="pharmacy-hours">
+                            <i class="fas fa-clock"></i>
+                            8h00 - 20h00
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page Panier -->
+    <section id="panier" class="panier-section">
+        <div class="container">
+            <div class="panier-header">
+                <h2 class="section-title">🛒 Mon Panier</h2>
+                <p class="section-subtitle">Vos médicaments sélectionnés</p>
+            </div>
+
+            <div class="panier-content">
+                <div class="panier-items">
+                    <div id="panierVide" class="panier-vide">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Votre panier est vide</h3>
+                        <p>Ajoutez des médicaments pour les retrouver ici</p>
+                        <button class="btn btn-primary" onclick="showSection('medicaments')">
+                            <i class="fas fa-pills"></i>
+                            Voir les médicaments
+                        </button>
+                    </div>
+
+                    <div id="panierItems" class="panier-items-list">
+                        <!-- Les articles du panier seront générés ici -->
+                    </div>
+                </div>
+
+                <div class="panier-summary">
+                    <div class="summary-card">
+                        <h3>Résumé de la commande</h3>
+                        
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>Sous-total</span>
+                                <span id="sousTotal">0 FCFA</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Frais de service</span>
+                                <span>500 FCFA</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total</span>
+                                <span id="totalPanier">500 FCFA</span>
+                            </div>
+                        </div>
+
+                        <div class="summary-actions">
+                            <button class="btn btn-primary btn-full" onclick="proceedToCheckout()">
+                                <i class="fas fa-credit-card"></i>
+                                Procéder au paiement
+                            </button>
+                            <button class="btn btn-secondary btn-full" onclick="showSection('medicaments')">
+                                <i class="fas fa-arrow-left"></i>
+                                Continuer les achats
+                            </button>
+                        </div>
+
+                        <div class="security-badges">
+                            <div class="badge">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Paiement sécurisé</span>
+                            </div>
+                            <div class="badge">
+                                <i class="fas fa-truck"></i>
+                                <span>Livraison rapide</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggestions -->
+            <div class="suggestions-section">
+                <h3>Produits fréquemment achetés ensemble</h3>
+                <div class="suggestions-grid" id="suggestionsGrid">
+                    <!-- Suggestions générées par JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <span class="logo-icon">💊</span>
+                        <span class="logo-text">FastMed</span>
+                    </div>
+                    <p>Votre partenaire santé à Lomé. Trouvez rapidement vos médicaments dans les pharmacies de la ville.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Liens Rapides</h3>
+                    <ul>
+                        <li><a href="#accueil" onclick="showSection('accueil')">Accueil</a></li>
+                        <li><a href="#medicaments" onclick="showSection('medicaments')">Médicaments</a></li>
+                        <li><a href="#pharmacies" onclick="showSection('pharmacies')">Pharmacies</a></li>
+                        <li><a href="#panier" onclick="showSection('panier')">Panier</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Lomé, Togo</li>
+                        <li><i class="fas fa-phone"></i> +228 XX XX XX XX</li>
+                        <li><i class="fas fa-envelope"></i> contact@fastmed.tg</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 FastMed. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="searchModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeSearchModal()">&times;</span>
+            <h3>Recherche de Médicament</h3>
+            <input type="text" id="modalSearchInput" placeholder="Entrez le nom du médicament...">
+            <button class="btn btn-primary" onclick="searchMedicament()">Rechercher</button>
+        </div>
+    </div>
+
+    <div id="cameraModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCameraModal()">&times;</span>
+            <h3>Recherche par Photo</h3>
+            <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display: none;">
+            <button class="btn btn-secondary" onclick="triggerCamera()">
+                <i class="fas fa-camera"></i>
+                Prendre une photo
+            </button>
+            <div id="cameraPreview"></div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content large-modal">
+            <span class="close-modal" onclick="closeCheckoutModal()">&times;</span>
+            <h3>Finaliser votre commande</h3>
+            
+            <div class="checkout-steps">
+                <div class="step active">1. Information</div>
+                <div class="step">2. Paiement</div>
+                <div class="step">3. Confirmation</div>
+            </div>
+
+            <div class="checkout-form">
+                <div class="form-group">
+                    <label for="nomComplet">Nom complet</label>
+                    <input type="text" id="nomComplet" placeholder="Votre nom complet">
+                </div>
+
+                <div class="form-group">
+                    <label for="telephone">Téléphone</label>
+                    <input type="tel" id="telephone" placeholder="+228 XX XX XX XX">
+                </div>
+
+                <div class="form-group">
+                    <label for="adresse">Adresse de livraison</label>
+                    <input type="text" id="adresse" placeholder="Votre adresse à Lomé">
+                </div>
+
+                <div class="form-group">
+                    <label for="pharmacie">Pharmacie préférée</label>
+                    <select id="pharmacie">
+                        <option value="">Choisissez une pharmacie</option>
+                        <option value="centrale">Pharmacie Centrale</option>
+                        <option value="quartier">Pharmacie du Quartier</option>
+                        <option value="modern">Pharmacie Modern</option>
+                    </select>
+                </div>
+
+                <div class="checkout-summary">
+                    <h4>Récapitulatif</h4>
+                    <div id="checkoutItems"></div>
+                    <div class="checkout-total">
+                        <strong>Total: <span id="checkoutTotal">0 FCFA</span></strong>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-full" onclick="processPayment()">
+                    <i class="fas fa-lock"></i>
+                    Payer maintenant
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
